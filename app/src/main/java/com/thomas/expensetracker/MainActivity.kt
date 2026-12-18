@@ -73,9 +73,12 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
+        val database = DatabaseProvider.getDatabase(applicationContext)
+        val transactionDao = database.transactionDao()
+
         setContent {
             MaterialTheme {
-                ExpenseDashboard()
+                ExpenseDashboard(transactionDao)
             }
         }
     }
@@ -137,9 +140,7 @@ fun TransactionRow(
 }
 
 @Composable
-fun ExpenseDashboard(
-
-) {
+fun ExpenseDashboard(transactionDao: TransactionDao) {
 
 
     var showMessage by remember { mutableStateOf(false) }
